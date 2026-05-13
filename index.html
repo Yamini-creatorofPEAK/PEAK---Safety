@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEAK Safety Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+padding:18px;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#8d5dff22;
+top:-180px;
+right:-100px;
+filter:blur(120px);
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:450px;
+height:450px;
+background:#ff4fa122;
+bottom:-180px;
+left:-100px;
+filter:blur(120px);
+z-index:-1;
+}
+
+/* PHONE */
+
+.phone{
+max-width:430px;
+margin:auto;
+}
+
+/* PAGE */
+
+.page{
+display:none;
+animation:fade .4s ease;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(12px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* CARD */
+
+.card{
+background:linear-gradient(180deg,#101423,#090d18);
+border:1px solid #232c45;
+border-radius:35px;
+padding:28px;
+margin-bottom:24px;
+box-shadow:0 0 40px #00000055;
+}
+
+/* LABEL */
+
+.label{
+display:inline-block;
+padding:10px 16px;
+background:#171d31;
+border:1px solid #2e3755;
+border-radius:50px;
+font-size:12px;
+color:#ff93c8;
+margin-bottom:20px;
+}
+
+/* LOGO */
+
+.logo{
+font-size:58px;
+font-weight:800;
+letter-spacing:4px;
+background:linear-gradient(90deg,#ffffff,#ff6bb4,#9f7cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.heading{
+font-size:42px;
+font-weight:800;
+line-height:1.1;
+margin-top:15px;
+}
+
+.desc{
+margin-top:16px;
+line-height:1.9;
+font-size:14px;
+color:#b7bfd6;
+}
+
+/* ICONS */
+
+.icons{
+display:flex;
+gap:12px;
+margin-top:25px;
+}
+
+.icon-box{
+flex:1;
+background:#141a2c;
+border:1px solid #262f49;
+padding:16px;
+border-radius:20px;
+text-align:center;
+}
+
+.icon{
+font-size:28px;
+}
+
+.icon-box p{
+margin-top:8px;
+font-size:12px;
+color:#c2c8dc;
+}
+
+/* BUTTON */
+
+.btn{
+width:100%;
+margin-top:25px;
+padding:18px;
+border:none;
+border-radius:18px;
+background:linear-gradient(90deg,#ff4fa1,#8d5dff);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.02);
+}
+
+/* QUESTION */
+
+.question{
+font-size:30px;
+font-weight:700;
+line-height:1.4;
+margin-top:18px;
+}
+
+.small{
+margin-top:12px;
+line-height:1.8;
+font-size:14px;
+color:#b7bfd6;
+}
+
+/* OPTION */
+
+.option{
+width:100%;
+margin-top:16px;
+padding:18px;
+background:#161d30;
+border:1px solid #2d3756;
+border-radius:18px;
+color:white;
+font-size:15px;
+font-weight:500;
+cursor:pointer;
+text-align:left;
+transition:.3s;
+}
+
+.option:hover{
+background:#202945;
+transform:translateY(-2px);
+}
+
+/* RESULT */
+
+.alert{
+margin-top:20px;
+background:#2a1727;
+border:1px solid #5d3554;
+padding:18px;
+border-radius:20px;
+line-height:1.8;
+color:#ffc2de;
+}
+
+.report{
+margin-top:18px;
+background:#141a2c;
+border:1px solid #2d3756;
+padding:18px;
+border-radius:20px;
+}
+
+.report h3{
+margin-bottom:10px;
+font-size:18px;
+}
+
+.report p{
+line-height:1.9;
+font-size:14px;
+color:#c0c8de;
+}
+
+.footer{
+margin-top:20px;
+text-align:center;
+font-size:13px;
+color:#b7bfd6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- INTRO -->
+
+<div class="page active" id="intro">
+
+<div class="card">
+
+<div class="label">
+🛡️ PEAK SAFETY INTELLIGENCE
+</div>
+
+<div class="logo">
+PEAK
+</div>
+
+<div class="heading">
+AI Personal Safety Assistant
+</div>
+
+<div class="desc">
+Smart AI-powered safety guidance for uncomfortable or dangerous situations.
+
+Analyze surroundings, risk level, communication access, and environment conditions with dynamic recommendations.
+</div>
+
+<div class="icons">
+
+<div class="icon-box">
+<div class="icon">👀</div>
+<p>Awareness</p>
+</div>
+
+<div class="icon-box">
+<div class="icon">📍</div>
+<p>Smart Guidance</p>
+</div>
+
+<div class="icon-box">
+<div class="icon">🛡️</div>
+<p>Protection</p>
+</div>
+
+</div>
+
+<button class="btn" onclick="showPage('country')">
+START SAFETY CHECK →
+</button>
+
+</div>
+
+</div>
+
+<!-- COUNTRY -->
+
+<div class="page" id="country">
+
+<div class="card">
+
+<div class="label">
+🌍 COUNTRY SELECTION
+</div>
+
+<div class="question">
+Which country are you in?
+</div>
+
+<div class="small">
+Emergency services will adjust according to your country.
+</div>
+
+<button class="option" onclick="setCountry('India')">
+🇮🇳 India
+</button>
+
+<button class="option" onclick="setCountry('USA')">
+🇺🇸 United States
+</button>
+
+<button class="option" onclick="setCountry('UK')">
+🇬🇧 United Kingdom
+</button>
+
+<button class="option" onclick="setCountry('Other')">
+🌎 Other
+</button>
+
+</div>
+
+</div>
+
+<!-- Q1 -->
+
+<div class="page" id="q1">
+
+<div class="card">
+
+<div class="label">
+🚨 QUESTION 1 / 5
+</div>
+
+<div class="question">
+Do you feel someone may be following you?
+</div>
+
+<button class="option" onclick="saveAnswer('followed',true)">
+⚠️ Yes, I feel unsafe
+</button>
+
+<button class="option" onclick="saveAnswer('followed',false)">
+✅ No
+</button>
+
+</div>
+
+</div>
+
+<!-- Q2 -->
+
+<div class="page" id="q2">
+
+<div class="card">
+
+<div class="label">
+📍 QUESTION 2 / 5
+</div>
+
+<div class="question">
+Are you currently alone?
+</div>
+
+<button class="option" onclick="saveAnswer('alone',true)">
+🚶 Yes, alone
+</button>
+
+<button class="option" onclick="saveAnswer('alone',false)">
+👥 No
+</button>
+
+</div>
+
+</div>
+
+<!-- Q3 -->
+
+<div class="page" id="q3">
+
+<div class="card">
+
+<div class="label">
+📱 QUESTION 3 / 5
+</div>
+
+<div class="question">
+Is your phone available?
+</div>
+
+<button class="option" onclick="saveAnswer('phone',true)">
+📞 Yes
+</button>
+
+<button class="option" onclick="saveAnswer('phone',false)">
+❌ No
+</button>
+
+</div>
+
+</div>
+
+<!-- Q4 -->
+
+<div class="page" id="q4">
+
+<div class="card">
+
+<div class="label">
+🌙 QUESTION 4 / 5
+</div>
+
+<div class="question">
+Are you in a dark or isolated area?
+</div>
+
+<button class="option" onclick="saveAnswer('isolated',true)">
+🌑 Yes
+</button>
+
+<button class="option" onclick="saveAnswer('isolated',false)">
+💡 No
+</button>
+
+</div>
+
+</div>
+
+<!-- Q5 -->
+
+<div class="page" id="q5">
+
+<div class="card">
+
+<div class="label">
+⚡ QUESTION 5 / 5
+</div>
+
+<div class="question">
+Do you feel physically threatened?
+</div>
+
+<button class="option" onclick="saveAnswer('danger',true)">
+🚨 Yes
+</button>
+
+<button class="option" onclick="saveAnswer('danger',false)">
+🟢 No
+</button>
+
+</div>
+
+</div>
+
+<!-- RESULT -->
+
+<div class="page" id="result">
+
+<div class="card">
+
+<div class="label">
+🛡️ PEAK SAFETY RESULT
+</div>
+
+<div class="heading">
+Situation Analysis
+</div>
+
+<div class="alert" id="mainAlert">
+Analyzing...
+</div>
+
+<div class="report">
+
+<h3>🚶 Recommended Actions</h3>
+
+<p id="actionsText"></p>
+
+</div>
+
+<div class="report">
+
+<h3>🛡️ Defense Guidance</h3>
+
+<p id="defenseText"></p>
+
+</div>
+
+<div class="report">
+
+<h3>📞 Emergency Services</h3>
+
+<p id="emergencyText"></p>
+
+</div>
+
+<button class="btn" onclick="restartCheck()">
+CHECK AGAIN
+</button>
+
+<div class="footer">
+Stay aware. Stay safe. PEAK Safety Intelligence.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let answers = {};
+let country = "";
+
+/* PAGE */
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+window.scrollTo(0,0);
+
+}
+
+/* COUNTRY */
+
+function setCountry(c){
+
+country = c;
+
+showPage('q1');
+
+}
+
+/* ANSWERS */
+
+function saveAnswer(key,value){
+
+answers[key] = value;
+
+if(key === 'followed'){
+showPage('q2');
+}
+
+else if(key === 'alone'){
+showPage('q3');
+}
+
+else if(key === 'phone'){
+showPage('q4');
+}
+
+else if(key === 'isolated'){
+showPage('q5');
+}
+
+else if(key === 'danger'){
+
+generateResult();
+
+showPage('result');
+
+}
+
+}
+
+/* RESULT ENGINE */
+
+function generateResult(){
+
+let risk = 0;
+
+let alertText = "";
+let actions = "";
+let defense = "";
+let emergency = "";
+
+/* EMERGENCY */
+
+if(country === "India"){
+
+emergency =
+"Police: 100<br>Women Helpline: 1091<br>Emergency Response: 112";
+
+}
+
+else if(country === "USA"){
+
+emergency =
+"Emergency Services: 911<br>Domestic Violence Hotline: 800-799-7233";
+
+}
+
+else if(country === "UK"){
+
+emergency =
+"Emergency Services: 999<br>Police Non-Emergency: 101";
+
+}
+
+else{
+
+emergency =
+"Use local emergency services and police numbers immediately.";
+
+}
+
+/* RISK SCORE */
+
+if(answers.followed) risk += 3;
+if(answers.alone) risk += 2;
+if(!answers.phone) risk += 2;
+if(answers.isolated) risk += 3;
+if(answers.danger) risk += 5;
+
+/* EXTREME RISK */
+
+if(risk >= 12){
+
+alertText =
+"🚨 EXTREME RISK DETECTED — You may be in immediate danger.";
+
+actions =
+"• Move immediately toward crowded places<br>\
+• Avoid isolated roads<br>\
+• Call emergency services NOW<br>\
+• Do not go directly home<br>\
+• Stay visible to public and cameras";
+
+defense =
+"• Scream loudly for attention<br>\
+• Protect head and neck<br>\
+• Escape instead of fighting when possible<br>\
+• Use self-defense only to create escape opportunities";
+
+}
+
+/* HIGH RISK */
+
+else if(risk >= 8){
+
+alertText =
+"⚠️ HIGH RISK DETECTED — Situation may become unsafe quickly.";
+
+actions =
+"• Stay near public places<br>\
+• Contact trusted people<br>\
+• Avoid dark shortcuts<br>\
+• Stay alert while walking";
+
+defense =
+"• Keep safe distance<br>\
+• Stay near exits and people<br>\
+• Prepare emergency contacts";
+
+}
+
+/* MODERATE */
+
+else if(risk >= 4){
+
+alertText =
+"🟡 MODERATE ALERT — Some unsafe indicators detected.";
+
+actions =
+"• Stay aware of surroundings<br>\
+• Avoid distractions<br>\
+• Keep phone ready<br>\
+• Inform trusted contacts if needed";
+
+defense =
+"• Stay calm and aware<br>\
+• Leave uncomfortable situations early";
+
+}
+
+/* LOW */
+
+else{
+
+alertText =
+"🟢 LOW RISK — No major danger indicators detected currently.";
+
+actions =
+"• Continue staying aware<br>\
+• Keep emergency contacts accessible";
+
+defense =
+"• Maintain awareness in public places";
+
+}
+
+/* SPECIAL CONDITIONS */
+
+/* FOLLOWED + ALONE */
+
+if(answers.followed && answers.alone){
+
+actions +=
+"<br><br>• Being alone while followed increases vulnerability — move toward groups immediately";
+
+}
+
+/* FOLLOWED + NO PHONE */
+
+if(answers.followed && !answers.phone){
+
+actions +=
+"<br><br>• Since phone is unavailable, seek help from nearby shops or security";
+
+}
+
+/* DANGER + ISOLATED */
+
+if(answers.danger && answers.isolated){
+
+defense +=
+"<br><br>• Prioritize ESCAPE over confrontation in isolated environments";
+
+}
+
+/* SAFE CONDITION */
+
+if(
+!answers.followed &&
+!answers.danger &&
+!answers.isolated
+){
+
+alertText =
+"🟢 CURRENTLY SAFE — No immediate threat detected.";
+
+}
+
+/* INSERT */
+
+document.getElementById('mainAlert').innerHTML = alertText;
+
+document.getElementById('actionsText').innerHTML = actions;
+
+document.getElementById('defenseText').innerHTML = defense;
+
+document.getElementById('emergencyText').innerHTML = emergency;
+
+}
+
+/* RESTART */
+
+function restartCheck(){
+
+answers = {};
+
+showPage('country');
+
+}
+
+</script>
+
+</body>
+  </html>
